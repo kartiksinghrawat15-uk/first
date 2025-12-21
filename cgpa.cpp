@@ -1,51 +1,43 @@
 #include <iostream>
-
-
-using namespace std ;
+using namespace std;
 
 int main() {
-    int totalGrade;
-    int totalcredits;
-    int totalmarks;
-     int grade ;
-        int credits ;
-        int marks;
+    int sub;
+    float totalPoints = 0;
+    char grade;
 
-    int m ;
-    cout << "enter the no. of subjects : ";
-    cin>> m;
-    for (int i=1 ; i<=m ; i++ ){
-        // int grade ;
-        // int credits ;
-        // int marks;
-        cout << "enter the grade of your subjects : ";
-        cin>>grade;
-        cout << "enter the credits of your subjects : ";
-        cin>>credits;
+    cout << "Enter number of subjects: ";
+    cin >> sub;
 
-        marks = grade * credits ;
-        // totalmarks = marks + totalmarks ;
-        // totalcredits = totalcredits + credits ;
-        // totalGrade = totalGrade + grade ;
-        
-    }
-    totalmarks = marks + totalmarks ;
-    totalcredits = totalcredits + credits ;
-    totalGrade = totalGrade + grade ;
-    //  cout << totalmarks;
-    // cout << totalGrade;
+    for(int i = 1; i <= sub; i++) {
+        cout << "Enter grade for subject " << i << " in terms of (A/B/C/D/F): ";
+        cin >> grade;
 
-    if (totalGrade==0){
-        cout<<"student is failed in the semester";
-    }
-      
-    else{
-        int cgpa = totalmarks / (totalcredits * m ) ;
-        cout << "the cgpa of the student is -" ; 
-        cout << cgpa ;
-        
+        switch(grade) {
+            case 'A':
+                totalPoints += 10;
+                break;
+            case 'B':
+                totalPoints += 8;
+                break;
+            case 'C':
+                totalPoints += 6;
+                break;
+            case 'D':
+                totalPoints += 4;
+                break;
+            case 'F':
+                totalPoints += 0;
+                break;
+            default:
+                cout << "Enter valid grade " << endl;
+                i--; 
+        }
     }
 
-    cout << totalmarks;
-    cout << totalGrade;
+    float cgpa = totalPoints / n;
+    cout << "\nYour CGPA is: " << cgpa << endl;
+
+    return 0;
 }
+
